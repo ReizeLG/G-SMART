@@ -1,0 +1,41 @@
+- step: 1
+  title: Wire the 5 V WS2812B matrix with power disconnected
+  description: Connect GPIO13 through the 330 Ω resistor to DIN, not DOUT. Connect the ESP32 and matrix grounds together. The 3.3 V signal works on the tested panel but is not guaranteed for every 5 V WS2812B panel.
+  components:
+    - matrix
+    - r1
+- step: 2
+  title: Power the matrix separately
+  description: Full white at 100% can draw up to about 15.4 A. Before raising brightness, use a separate regulated 5 V supply rated for at least 16 A and follow the panel maker's current limits and power injection instructions. Use appropriately rated wiring and fused feeds; do not run that current through the panel's small stock connector. Connect its negative terminal to the shared ground. Do not connect its positive terminal to the ESP32 or feed matrix power through a breadboard. Power the matrix before plugging the ESP32 into USB. Verify the panel is a 5 V WS2812B type before powering it.
+  components: []
+- step: 3
+  title: Test Mini B UART3 loopback first
+  description: With the ESP32 disconnected from the Mini B, stop the OCR script and any other UART3 reader. Enable UART3 in luckfox-config and reboot if needed. Jumper Mini B pins 12 and 13 and verify bytes written to /dev/ttyS3 return at 460800 8N1. Remove the jumper before joining the boards.
+  components: []
+- step: 4
+  title: Wire the UART and test ping before OCR
+  description: With power off, wire Mini B pin 12 (UART3_TX) to GPIO16 (RX), pin 13 (UART3_RX) to GPIO17 (TX), and pin 2 to ESP32 ground. Power each board separately by USB; never join power pins or apply 5 V to UART. Start the Mini B script, then use the ESP32 Serial Monitor at 115200 with a newline to send ping and check for pong. Re-enable swap after reboot if needed before sending ocr; verify text followed by <END>.
+  components:
+    - pico
+- step: 5
+  title: Test Image OCR in Settings
+  description: Keep the UART wiring unchanged and run the image-protocol listener on the Mini B. After you choose to deploy, check ping in the dashboard terminal. Then open Settings, select a small image with clear printed text, and click Upload and read. Wait for the OCR result. Save a copy of your text before switching boards. The new board does not inherit documents or credentials from the old board.
+  components: []
+- step: 6
+  title: Add the optional SPI link with both boards powered off
+  description: Keep UART and shared ground connected. Connect Mini B pin 6 (SPI0_CS0) to GPIO5, pin 7 (SPI0_CLK) to GPIO18, pin 8 (SPI0_MOSI output) to GPIO11, GPIO14 to pin 9 (SPI0_MISO input), and ESP32 GPIO4 (READY output) to Mini B pin 14 (GPIO1_D2, Linux GPIO 58, 3.3 V input). The Mini B is the SPI master; start its clock at 1 MHz. Use UART until the Luckfox listener supports simg and sdoc and can clock one 2060-byte mode-1 transaction per READY transition, starting HIGH.
+  components: []
+- step: 7
+  title: Wire the MAX4466 microphone
+  description: With power off, connect VCC to 3V3, GND to GND, and OUT to GPIO1. Start with the gain low and increase it if speech barely registers in Test Mic.
+  components:
+    - mic
+- step: 8
+  title: Wire the push-to-talk button
+  description: Connect a normally open button from GPIO21 to GND. Use contacts that only join when pressed.
+  components:
+    - ptt
+- step: 9
+  title: Test the microphone and rainbow orb
+  description: After manual deployment, press the button once and speak, then press it again to stop. Check for the rainbow orb and a PTT sample-count and signal-level summary after the second press in the serial monitor at 115200 baud. Compare a quiet press with a spoken press. This tests capture, not recognition.
+  components: []

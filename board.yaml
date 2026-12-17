@@ -1,0 +1,9 @@
+board: esp32-s3-devkitc-1-n16r8
+requested: ESP32-S3-DevKitC-1 v1.1 (RGB GPIO38, N16R8)
+buildSettings:
+  partitionTable: |
+    nvs,     data, nvs,     0x9000,   0x5000
+    factory, app,  factory, 0x10000,  0x300000
+    spiffs,  data, spiffs,  0x310000, 0x1E0000
+    model,   data, spiffs,  0x4F0000, 0x400000
+  psramMode: octal

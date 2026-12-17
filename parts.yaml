@@ -1,0 +1,46 @@
+# matrix: WS2812B, pins: VCC(power) GND(ground) DATA(data)
+# r1: Resistor, pins: P1(digital) P2(digital)
+# pico: Luckfox Pico Mini B, pins: PIN12_TX(uart) PIN13_RX(uart) PIN2_GND(ground) PIN6_CS(spi) PIN7_SCLK(spi) PIN8_MOSI(spi) PIN9_MISO(spi) PIN14_GPIO1_D2_READY(digital)
+# mic: MAX4466 Microphone Amplifier, pins: VCC(power) GND(ground) OUT(analog)
+# ptt: 12 mm Tactile Push Button (Round Cap), pins: SIGNAL(digital) GND(ground)
+- id: matrix
+  catalog: ws2812b
+  value: 8×32 RGB matrix
+- id: r1
+  catalog: resistor
+  value: 330 Ω
+- id: pico
+  custom:
+    name: Luckfox Pico Mini B
+    type: board
+    description: Separately USB-powered Linux OCR board with 3.3 V UART3.
+    pinRequirements:
+      - name: PIN12_TX
+        type: uart
+        required: true
+      - name: PIN13_RX
+        type: uart
+        required: true
+      - name: PIN2_GND
+        type: ground
+        required: true
+      - name: PIN6_CS
+        type: spi
+        required: false
+      - name: PIN7_SCLK
+        type: spi
+        required: false
+      - name: PIN8_MOSI
+        type: spi
+        required: false
+      - name: PIN9_MISO
+        type: spi
+        required: false
+      - name: PIN14_GPIO1_D2_READY
+        type: digital
+        required: false
+    libraries: []
+- id: mic
+  catalog: max4466-microphone-amplifier
+- id: ptt
+  catalog: button

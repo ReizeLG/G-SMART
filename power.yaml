@@ -1,0 +1,8 @@
+mode: usb
+rationale: Powering the board from USB. Switch to battery from the card if you need it portable.
+sourceInstanceId: power_integrated
+busVoltage: 3.3
+estimatedCurrentMa: 60
+integratedPower:
+  description: Plug a USB cable into the board.
+  label: Powered via USB
